@@ -837,6 +837,53 @@ Checked
 - Three phones online in Ghost Hot Potato: the same result table and the same seed on every phone. The scores in it were the host's fallbacks, because three software-drawn phones on one machine run too slowly for the host to collect scores in time (a known limit, under Known limits in the roadmap). The same game played to the end on one machine gave ordinary scores and no errors. Ticket Grab had started on all three phones when the test's time ran out.
 - A shop visit hurried with two taps was over in under a second.
 
+## Build 86
+For new players and for growth. The look and the play of the game are unchanged.
+
+Home screen
+- Three numbered lines of how to play sit right under the logo: join with a code on your phone, roll and move round the board, win mini games and collect the most pearls. The full How to play button is still there.
+- "Checking online play..." is now a status line with a coloured dot. It turns to "Online play ready" in green, or after five seconds at most to "Online play unavailable - try solo vs computers" with a Play solo button beside it. If the room server answers late the line still turns green.
+- The home card now fits a phone held upright with the browser's bars showing, and a phone on its side. It sheds the welcome line, then the caution line, then stacks the logo on one row as the screen gets shorter, and scrolls inside its frame below that. Before this build the bottom of the card ran off short screens.
+
+Inviting friends
+- The host's lobby shows the code beside a QR code of the room link, with an Invite friends button under the code. Tap the QR code to show it large for someone across the table.
+- Invite friends opens the phone's share sheet with the room link and a line carrying the code. Where there is no share sheet it copies both to the clipboard and says so. Anyone in the lobby can use it, not only the host.
+- The room link is the page's own address with ?room=ABCD on the end. Opening it shows the Join screen with the code filled in, a line saying which game you are invited to and the three lines of how to play. The code is taken off the address once read; anything else on it stays.
+- A host who is still alone after 60 seconds is offered "Fill empty seats with computers". The offer stays in sight at the foot of the lobby card. Time spent away in the share sheet counts towards the minute.
+- The QR code is drawn by a small generator inside the page (byte mode, level M, up to 213 characters). No library and nothing loaded from outside.
+
+End of game
+- The host chooses Play again or Back to the lobby. Play again starts a new game at once in the same room with the same players, board and settings.
+- Every player has Share result: "I won Rumble Party with 7 pearls! Play free: https://letsrumbleparty.com/", or "I came 2nd in Rumble Party with 3 pearls!" and so on. Share sheet first, clipboard if there is none.
+- Links to TikTok and Discord. The addresses are placeholders (see below).
+
+Found by search and shown in link previews
+- The page has a real title in its head, a meta description, a canonical address, Open Graph and Twitter Card tags, and og-image.jpg: the Island board from above with the logo, 1200 x 630.
+- favicon.ico (16, 32 and 48) and favicon-32.png, made from the app icon.
+- The viewport tag was checked: it has never had user-scalable=no or maximum-scale, so there was nothing to remove. Pinch zoom is not blocked by it.
+
+Analytics
+- Google Analytics 4 is wired in with a placeholder ID. While the ID is the placeholder nothing is loaded and nothing is sent.
+- Events: page_view, room_created, player_joined (method link or code, sent from the joining phone), game_started and game_finished (mode, players, computers, board, rounds; sent by the host, practice games not counted), invite_clicked and share_clicked (method share or copy). No names and no room codes are sent.
+- utm_ parameters on the address are left alone when the page opens, so they reach Analytics with the page view.
+
+To swap before launch (all in index.html; the README lists them too)
+- GA_ID in the head: G-XXXXXXXXXX
+- GROW.tiktok: https://www.tiktok.com/@YOUR_TIKTOK
+- GROW.discord: https://discord.gg/YOUR_INVITE
+
+Also
+- The mini game tester (minigames.html) is rebuilt from the same page with its own title, description and address. It ignores room links.
+- The service worker keeps the page under its plain address, so invite links and campaign links no longer store a copy of the game each, and it leaves Analytics requests alone.
+- An invite link opened where online play cannot be reached says so, instead of "No game found with that code".
+
+Checked
+- Phone-sized screens upright (390 x 780) and on their side (780 x 360): home screen in all three states, host lobby, enlarged QR, Join screen from a link, the offer of computers, the end screen for host and joined player, the tester.
+- The home card measured at fifteen sizes from 320 x 480 to 915 x 412.
+- Both QR codes read back by a decoder as the room link.
+- Two phones: host a room, join by link and by typing, play a one-round game to the end, share, Play again. Every event checked in the queue Analytics reads.
+- Not checked on a real phone: the share sheet itself (the test stands in for it), and Analytics receiving events, which needs the real ID.
+
 ## Mini games
 
 **Shared deck (everyone on one deck at once)**

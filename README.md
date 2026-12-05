@@ -15,6 +15,9 @@ A 3D party board game for 2 to 6 players that runs in a web browser. Players run
 - `index.html` - the whole game: markup, styles and code in one file
 - `server.js`, `package.json` - the room server for online play, which also serves the game's files
 - `music-board.mp3`, `music-mini1.mp3` to `music-mini3.mp3`, `music-lobby.wav` - looping background tracks
+- `minigames.html` - the mini game tester: the same page opened straight on the list of mini games
+- `og-image.jpg` - the 1200 x 630 picture shown when a link to the game is shared; `favicon.ico`, `favicon-32.png` - the browser tab icon
+- `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` - what makes it installable as a home-screen app
 
 The only outside dependency is three.js r128, loaded from cdnjs, plus two Google Fonts.
 
@@ -45,6 +48,21 @@ A copy of the page served without that server, such as GitHub Pages, plays solo 
 
 How it works: the host's phone runs the rules and posts the game state to the room; the other phones post their answers and positions. The server only passes these posts along and keeps nothing. If the host leaves, the game ends for everyone; if another player leaves, a computer player takes their seat.
 
+## Inviting friends
+
+The host's lobby shows the 4-letter code, a QR code and an **Invite friends** button. All three lead to the same room link, the page's own address with the code on the end (`https://letsrumbleparty.com/?room=ABCD`). Opening it shows the Join screen with the code already filled in. The end-of-game screen has **Play again** (the same room, players and settings), **Share result** and links to TikTok and Discord.
+
+## Things to swap before launch
+
+Three placeholders, all in `index.html`:
+
+- `GA_ID` in the page head (`G-XXXXXXXXXX`): the Google Analytics 4 measurement ID. While it is the placeholder nothing is loaded and nothing is sent.
+- `GROW.tiktok` and `GROW.discord` (search for `const GROW=`): the addresses behind the TikTok and Discord links on the end-of-game screen.
+
+`GROW.site` in the same line is the address put in shared results, and the address in the `og:` and `twitter:` tags in the head is where link previews point. Change both if the game moves to another domain.
+
+Analytics events: `page_view`, `room_created`, `player_joined` (method: link or code), `game_started` and `game_finished` (mode, players, computers, board, rounds), `invite_clicked` and `share_clicked` (method: share or copy). No names and no room codes are sent. Any `utm_` parameters on the address are left in place when the page opens.
+
 ## Credits
 
 Scenery and character models by Kay Lousberg (KayKit, www.kaylousberg.com), CC0.
@@ -56,4 +74,4 @@ Once GitHub Pages is switched on for this repository, the game is served at `htt
 - **iPhone:** open the link in Safari, tap Share, then "Add to Home Screen".
 - **Android:** open the link in Chrome, tap the menu, then "Add to Home screen" or "Install app".
 
-It opens full screen from its own icon and works offline after the first visit. Outside Claude the game is solo against computer players; joining friends by code needs the Claude page.
+It opens full screen from its own icon and works offline after the first visit. The copy on GitHub Pages has no room server, so it plays solo against computer players and says so on the home screen; playing with friends needs a copy served by the room server, such as https://letsrumbleparty.com.

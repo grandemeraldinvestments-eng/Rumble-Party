@@ -3,6 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rumble Mini Games - the Rumble Party mini game tester</title>
+<meta name="description" content="Try every Rumble Party mini game on its own against computer players. Free in your browser, no download, no signup.">
+<link rel="canonical" href="https://letsrumbleparty.com/minigames.html">
+<!-- link previews (Open Graph and Twitter Card). The picture is og-image.jpg, 1200 x 630, beside this page -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rumble Party">
+<meta property="og:title" content="Rumble Mini Games - the Rumble Party mini game tester">
+<meta property="og:description" content="Free Mario Party-style board game in your browser. Up to 6 players join on their phones with a code. No download, no signup.">
+<meta property="og:url" content="https://letsrumbleparty.com/minigames.html">
+<meta property="og:image" content="https://letsrumbleparty.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Rumble Party island board: a path of coloured spaces round a beach, with the Rumble Party logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rumble Mini Games - the Rumble Party mini game tester">
+<meta name="twitter:description" content="Free Mario Party-style board game in your browser. Up to 6 players join on their phones with a code. No download, no signup.">
+<meta name="twitter:image" content="https://letsrumbleparty.com/og-image.jpg">
+<meta name="twitter:image:alt" content="The Rumble Party island board: a path of coloured spaces round a beach, with the Rumble Party logo">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#58c4f6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,7 +29,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rumble Party">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script>
+/* Google Analytics 4. SWAP THIS for the real measurement ID (it looks like G-AB12CD34EF). While it is the placeholder nothing is loaded and nothing is sent.
+   The address is left alone when the page opens, so utm_source and the other utm_ parameters reach Analytics with the page view. */
+var GA_ID='G-XXXXXXXXXX';
+window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date()); gtag('config',GA_ID);   /* sends page_view */
+if(!/X{6}/.test(GA_ID)){var gaTag=document.createElement('script'); gaTag.async=true; gaTag.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID; document.head.appendChild(gaTag);}
+function track(name,params){try{gtag('event',name,params||{});}catch(e){}}
+</script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});</script>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -20,7 +50,6 @@ img{max-width:100%}
 </style>
 </head>
 <body>
-<title>Rumble Mini Games</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap">
 <style>
@@ -397,6 +426,11 @@ h1,h2{font-family:var(--display); font-weight:400; margin:0; text-wrap:balance; 
   #lobby .card>*{grid-column:1}
   #lobby #hostCtl{grid-column:2; grid-row:1 / span 5; gap:6px}
   #lobby .row2,#lobby #lobbyNote{grid-column:1 / -1}
+  #menuLede{display:none} #menu .how3{flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 16px; font-size:.86rem} #menu .how3 li{gap:5px} #menu .how3 li::before{width:19px; height:19px; font-size:.76rem}
+  #netNote{font-size:.9rem; gap:4px 6px} #netSolo{min-height:34px; font-size:.92rem} .foot{gap:2px}
+  #roomQr{width:104px; height:104px} #lobby #codeBox .lede{font-size:.86rem} #lobby #fillBox{padding:6px 8px}
+  #qrBig .card{flex-direction:row; flex-wrap:wrap; justify-content:center; max-width:none} #qrBigPic{width:min(70vh,300px)} #qrBig .code{align-self:center; padding-inline:16px}
+  #results #resGrow{flex-direction:row; justify-content:center; align-items:center; flex-wrap:wrap} #menu[data-net=off] .ver{display:none}
   #mini{gap:6px; padding-top:calc(6px + env(safe-area-inset-top,0px)); padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   #mini h2{font-size:1rem} #mini header p{display:none}
   #mini.gl header{padding:4px 10px; align-self:flex-start}
@@ -444,6 +478,41 @@ h1,h2{letter-spacing:.01em; line-height:1.12}
 #menu .card::before{content:""; position:absolute; left:16px; right:16px; top:-3px; height:22px; pointer-events:none; filter:drop-shadow(0 2px 0 var(--ink));
   background:conic-gradient(from 150deg at 50% 0,#ff4d4d 60deg,transparent 0) 0 0/90px 22px repeat-x,conic-gradient(from 150deg at 50% 0,#2f8fff 60deg,transparent 0) 30px 0/90px 22px repeat-x,conic-gradient(from 150deg at 50% 0,#35c98a 60deg,transparent 0) 60px 0/90px 22px repeat-x}
 #menu .lede{text-align:center}
+/* Build 86: first visit and growth. Three lines of how to play, the online status line, the room QR, invites, sharing */
+.how3{list-style:none; margin:0; padding:0; counter-reset:how; display:flex; flex-direction:column; gap:5px; align-self:center; text-align:left}
+.how3 li{counter-increment:how; display:flex; align-items:center; gap:8px; font-weight:800; font-size:.88rem; color:var(--ink); line-height:1.2}
+.how3 li::before{content:counter(how); flex:none; width:22px; height:22px; border-radius:50%; background:var(--sun); border:2px solid var(--ink); font-family:var(--display); font-size:.85rem; line-height:1; display:grid; place-items:center}
+/* the home card keeps its bunting outside the frame, so what scrolls on a very short screen is the part inside it */
+.menuIn{display:flex; flex-direction:column; gap:inherit; min-height:0; overflow-y:auto; margin:-8px -10px; padding:8px 10px}
+.foot{display:flex; flex-direction:column; gap:6px; justify-content:center; min-width:0}
+#netNote{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 8px; margin:0; font-weight:800; line-height:1.25; text-align:center; color:var(--dim)}
+#netNote i{flex:none; width:12px; height:12px; border-radius:50%; background:#b9c6d6; border:2px solid var(--ink)}
+#netNote span{min-width:0}
+#netNote[data-s=wait] i{animation:netPulse .8s ease-in-out infinite alternate}
+#netNote[data-s=ready]{color:#12784a} #netNote[data-s=ready] i{background:#35c98a}
+#netNote[data-s=off]{color:var(--ink); flex-wrap:nowrap; text-align:left; font-size:.9rem; line-height:1.2} #netNote[data-s=off] i{background:var(--sun)} #netNote[data-s=off] span{flex:1}
+#netNote[data-s=no3d]{color:#c22525} #netNote[data-s=no3d] i{background:#ff4d4d}
+#netSolo{flex:none; font-size:1rem; min-height:40px; padding:.25em .8em}
+@keyframes netPulse{from{opacity:.3}to{opacity:1}}
+.codeRow{display:flex; align-items:stretch; gap:12px} .codeRow>.stack{flex:1; min-width:0; gap:8px; justify-content:space-between}
+#roomQr{flex:none; width:128px; height:128px; padding:4px; background:#fff; border:3px solid var(--ink); border-radius:var(--r-s); box-shadow:0 4px 0 var(--ink); cursor:zoom-in; align-self:center}
+#roomQr svg,#qrBigPic svg{display:block; width:100%; height:100%}
+#qrBig{position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(23,48,77,.72); cursor:zoom-out}
+#qrBig .card{width:auto; align-items:center; text-align:center; gap:10px}
+#qrBigPic{width:min(76vw,62vh,420px); aspect-ratio:1; background:#fff; border:3px solid var(--ink); border-radius:var(--r-s); padding:6px; box-sizing:border-box}
+#qrBig .code{align-self:stretch}
+/* the offer stays in sight at the foot of the lobby card until the host scrolls down to where it sits */
+#fillBox{gap:6px; background:var(--mint); border:2px solid var(--ink); border-radius:var(--r-s); padding:8px 10px; position:sticky; bottom:0; z-index:2; box-shadow:0 -5px 10px rgba(23,48,77,.16)}
+#fillBox .lede{color:var(--ink); font-weight:700} #fillBtn{font-size:1.05rem}
+#resGrow{display:flex; flex-direction:column; gap:10px; align-items:stretch}
+.socials{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+.socials a{color:var(--ink); font-weight:800; text-decoration:none; padding:7px 14px; border:2px solid var(--ink); border-radius:999px; background:var(--soft)}
+.socials a:active{transform:translateY(2px)}
+/* a phone held upright with the browser's bars showing is shorter than it looks: the home card sheds what it can do without, a step at a time, before it has to scroll */
+@media (orientation:portrait) and (max-height:755px){#menu .card{gap:10px} #menuLede{display:none} .logo{font-size:clamp(2.6rem,14vw,3.6rem)!important}}
+@media (orientation:portrait) and (max-height:640px){#menu .lede.warn{display:none} #menu .stack{gap:8px} #menu[data-net=off] .ver{display:none}}
+@media (orientation:portrait) and (max-height:820px){#menu[data-net=off] .lede.warn{display:none}}
+@media (orientation:portrait) and (max-height:585px){.logo{flex-direction:row; justify-content:center; gap:.25em; font-size:clamp(2rem,11.5vw,2.6rem)!important; margin:0 0 4px!important} .logo span{-webkit-text-stroke-width:7px} .logo span:last-child{margin-left:0}}
 /* HUD */
 .chip{border-radius:12px; box-shadow:0 4px 0 var(--ink)}
 .chip.on{outline:0; background:linear-gradient(#fff7d1,#ffe9a0); box-shadow:0 4px 0 var(--ink),0 0 0 4px var(--sun)}
@@ -532,9 +601,10 @@ img.gi{display:block; width:44px; height:44px; object-fit:contain; flex:none}
 <div id="introWait" hidden></div>
 
 <section class="screen center" id="menu">
-  <div class="card">
+  <div class="card"><div class="menuIn">
     <h1 class="logo" aria-label="Rumble Party"><span>Rumble</span><span>Party</span></h1>
-    <p class="lede">Come one, come all! Join the party and compete with up to 5 friends to catch the magical pearls that await.</p>
+    <ol class="how3" aria-label="How to play"><li>Join with a code on your phone</li><li>Roll and move round the board</li><li>Win mini games, collect the most pearls</li></ol>
+    <p class="lede" id="menuLede">Come one, come all! Join the party and compete with up to 5 friends to catch the magical pearls that await.</p>
     <p class="lede warn">Caution: this game is known to turn friends into enemies.</p>
     <div class="stack">
       <button class="btn" id="hostBtn" disabled>Host a game</button>
@@ -542,16 +612,19 @@ img.gi{display:block; width:44px; height:44px; object-fit:contain; flex:none}
       <button class="btn alt" id="soloBtn">Play solo vs computers</button>
       <button class="btn alt" id="pracBtn">Practice mini games</button>
       <button class="btn alt" id="howBtn">How to play</button>
-      <p class="ver"></p>
-    </div>
-    <p class="lede" id="netNote">Checking online play&hellip;</p>
+      <div class="foot">
+        <p id="netNote" data-s="wait" role="status"><i></i><span>Checking online play&hellip;</span><button class="btn alt" id="netSolo" hidden>Play solo</button></p>
+        <p class="ver"></p>
+      </div>
+    </div></div>
   </div>
 </section>
 
 <section class="screen center" id="join" hidden>
   <div class="card">
     <h2>Join a game</h2>
-    <p class="lede">Type the 4-letter code shown on the host's screen.</p>
+    <p class="lede" id="joinLede">Type the 4-letter code shown on the host's screen.</p>
+    <ol class="how3" id="joinHow" aria-label="How to play" hidden><li>Join with a code on your phone</li><li>Roll and move round the board</li><li>Win mini games, collect the most pearls</li></ol>
     <input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Game code" placeholder="CODE">
     <div class="err" id="joinErr"></div>
     <div class="row2"><button class="btn alt" id="joinBack">Back</button><button class="btn" id="joinGo">Join</button></div>
@@ -574,10 +647,13 @@ img.gi{display:block; width:44px; height:44px; object-fit:contain; flex:none}
 </section>
 <section class="screen center" id="lobby" hidden>
   <div class="card">
-    <div class="stack" id="codeBox"><div class="label">Game code</div><div class="code" id="codeTxt"></div>
-      <p class="lede">Friends open this page on their own phone, tap Join a game and type this code.</p></div>
+    <div class="stack" id="codeBox">
+      <div class="codeRow"><div class="stack"><div class="label">Game code</div><div class="code" id="codeTxt"></div><button class="btn" id="inviteBtn">Invite friends</button></div>
+        <button id="roomQr" aria-label="QR code of the room link. Tap to make it bigger"></button></div>
+      <p class="lede">Friends scan this, tap your invite link, or tap Join a game and type the code.</p></div>
     <div class="label">Players</div>
     <div class="slots" id="slots"></div>
+    <div class="stack" id="fillBox" hidden><p class="lede">Nobody has joined yet. You can start now against computers.</p><button class="btn alt" id="fillBtn">Fill empty seats with computers</button></div>
     <div class="stack" id="hostCtl">
       <div class="label">Map</div>
       <div class="seg" id="mapSeg"><button id="mIsland" data-m="island">Island</button><button id="mCarnival" data-m="carnival">Carnival</button><button id="mFarm" data-m="farm">Farm</button><button id="mVolcano" data-m="volcano">Volcano</button><button id="mMelody" data-m="melody">Melody</button><button id="mPinball" data-m="pinball">Pinball</button><button id="mTemple" data-m="temple">Temple</button></div><p class="sub" id="mapNote"></p>
@@ -647,12 +723,16 @@ img.gi{display:block; width:44px; height:44px; object-fit:contain; flex:none}
   </div>
 </section>
 
+<div id="qrBig" hidden><div class="card"><div id="qrBigPic"></div><div class="code" id="qrBigCode"></div><p class="lede">Scan to join. Tap anywhere to close.</p></div></div>
+
 <section class="screen center" id="results" hidden>
   <div class="card">
     <h1 id="winLine"></h1>
     <ul class="bonus" id="bonusList"></ul>
     <div class="rank" id="finalRank"></div>
     <div class="acts" id="resActs"></div>
+    <div id="resGrow"><button class="btn alt" id="shareBtn">Share result</button>
+      <div class="socials"><a id="tiktokLink" target="_blank" rel="noopener">TikTok</a><a id="discordLink" target="_blank" rel="noopener">Discord</a></div></div>
   </div>
 </section>
 
@@ -3247,6 +3327,98 @@ function arenaThud(av,nx,nz){mfxPuff(av.x+nx*.3,.35,av.z+nz*.3,0xffffff,4,.9);}
 function arenaOut(av,fell){mfxPuff(av.x,(fell?.2:1)+av.y,av.z,fell?0xffffff:0xff6b6b,fell?8:12,1.3,!fell); if(av.mine)mfxShake();}
 function arenaScore(av,c,G){if(G.dec||Math.abs(c)<1)return; mfxFloat(av.x,2+av.y,av.z,(c>0?'+':'')+Math.round(c),c>0?'#ffe27a':'#ff8f8f'); mfxPuff(av.x,1.2+av.y,av.z,c>0?0xffe27a:0xff6b6b,c>0?5:3,.8,true);}
 function arenaWin(av){mfxPuff(av.x,1.4,av.z,0xffe27a,12,1.3,true); if(av.ch)av.ch.cheer=1;}
+/* ---------- QR codes, drawn by the game itself (no library): byte mode, error correction level M, versions 1 to 10 (up to 213 characters) ----------
+   qrMatrix(text) gives the code as rows of true (dark) and false (light), or null if the text is too long. qrSvg(text, px) gives it as a picture. */
+const QRV=[null,[26,10,1,16,0,0],[44,16,1,28,0,0],[70,26,1,44,0,0],[100,18,2,32,0,0],[134,24,2,43,0,0],[172,16,4,27,0,0],[196,18,4,31,0,0],[242,22,2,38,2,39],[292,22,3,36,2,37],[346,26,4,43,1,44]];   /* per version: codewords in all, correction codewords per block, then blocks x data codewords, twice */
+const QRA=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];   /* where the small alignment squares go */
+function qrMatrix(text){
+  const bytes=[]; for(const ch of unescape(encodeURIComponent(text)))bytes.push(ch.charCodeAt(0));
+  let v=0; for(let i=1;i<=10;i++){const q=QRV[i], cap=q[2]*q[3]+q[4]*q[5]; if(bytes.length+(i<10?2:3)<=cap){v=i; break;}} if(!v)return null;
+  const q=QRV[v], cap=q[2]*q[3]+q[4]*q[5], ec=q[1], bits=[], put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push(val>>>i&1);};
+  put(4,4); put(bytes.length,v<10?8:16); for(const b of bytes)put(b,8); put(0,Math.min(4,cap*8-bits.length)); while(bits.length%8)bits.push(0);
+  const data=[]; for(let i=0;i<bits.length;i+=8){let b=0; for(let j=0;j<8;j++)b=b<<1|bits[i+j]; data.push(b);} for(let pad=0xec;data.length<cap;pad^=0xfd)data.push(pad);
+  /* Reed-Solomon over GF(256): the correction codewords are the remainder of the data divided by the generator */
+  const EXP=[], LOG=[]; for(let i=0,x=1;i<255;i++){EXP[i]=x; LOG[x]=i; x<<=1; if(x&256)x^=0x11d;} const mul=(a,b)=>a&&b?EXP[(LOG[a]+LOG[b])%255]:0;
+  let gen=[1]; for(let i=0;i<ec;i++){const g=gen.concat(0); for(let j=0;j<gen.length;j++)g[j+1]^=mul(gen[j],EXP[i]); gen=g;}
+  const blocks=[], ecs=[]; for(let g=0,off=0;g<2;g++)for(let b=0;b<q[2+g*2];b++){const d=data.slice(off,off+=q[3+g*2]), rem=new Array(ec).fill(0); for(const x of d){const f=x^rem.shift(); rem.push(0); for(let j=0;j<ec;j++)rem[j]^=mul(gen[j+1],f);} blocks.push(d); ecs.push(rem);}
+  const out=[]; for(let i=0;i<=q[3]+1;i++)for(const d of blocks)if(i<d.length)out.push(d[i]); for(let i=0;i<ec;i++)for(const e of ecs)out.push(e[i]);
+  /* the fixed parts: three finder squares, timing lines, alignment squares, and the places kept for the format and version marks */
+  const n=17+4*v, M=[], F=[]; for(let y=0;y<n;y++){M.push(new Array(n).fill(false)); F.push(new Array(n).fill(false));}
+  const set=(x,y,d)=>{if(x>=0&&x<n&&y>=0&&y<n){M[y][x]=!!d; F[y][x]=true;}};
+  for(let i=0;i<n;i++){set(6,i,i%2===0); set(i,6,i%2===0);}
+  for(const [cx,cy] of [[3,3],[n-4,3],[3,n-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)); set(cx+dx,cy+dy,d!==2&&d!==4);}
+  const al=QRA[v]; for(const cx of al)for(const cy of al){if((cx===6&&cy===6)||(cx===6&&cy===n-7)||(cx===n-7&&cy===6))continue; for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+  const format=mask=>{let rem=mask; for(let i=0;i<10;i++)rem=rem<<1^(rem>>>9)*0x537; const b=(mask<<10|rem)^0x5412, bit=i=>b>>>i&1;   /* level M is 00, so the five data bits are just the mask number */
+    for(let i=0;i<=5;i++)set(8,i,bit(i)); set(8,7,bit(6)); set(8,8,bit(7)); set(7,8,bit(8)); for(let i=9;i<15;i++)set(14-i,8,bit(i));
+    for(let i=0;i<8;i++)set(n-1-i,8,bit(i)); for(let i=8;i<15;i++)set(8,n-15+i,bit(i)); set(8,n-8,1);};
+  format(0);
+  if(v>=7){let rem=v; for(let i=0;i<12;i++)rem=rem<<1^(rem>>>11)*0x1f25; const b=v<<12|rem; for(let i=0;i<18;i++){const a=n-11+i%3, c=Math.floor(i/3), d=b>>>i&1; set(a,c,d); set(c,a,d);}}
+  /* the data, in a zigzag up and down pairs of columns from the bottom right */
+  for(let right=n-1,i=0;right>=1;right-=2){if(right===6)right=5; for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j, y=(right+1&2)===0?n-1-vert:vert; if(!F[y][x]&&i<out.length*8){M[y][x]=!!(out[i>>>3]>>>7-(i&7)&1); i++;}}}
+  /* the mask: each of the eight is tried and the one that leaves the fewest confusing patterns is kept */
+  const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const flip=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASK[m](x,y))M[y][x]=!M[y][x];};
+  const score=()=>{let s=0, dark=0; for(let k=0;k<2;k++)for(let a=0;a<n;a++){let line=''; for(let b=0;b<n;b++)line+=(k?M[b][a]:M[a][b])?'1':'0';
+      for(const r of line.match(/0{5,}|1{5,}/g)||[])s+=r.length-2; for(const p of ['10111010000','00001011101'])for(let at=line.indexOf(p);at>=0;at=line.indexOf(p,at+1))s+=40;}
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(M[y][x])dark++; if(x<n-1&&y<n-1&&M[y][x]===M[y][x+1]&&M[y][x]===M[y+1][x]&&M[y][x]===M[y+1][x+1])s+=3;}
+    return s+Math.floor(Math.abs(dark*20/(n*n)-10))*10;};
+  let best=0, bs=1e9; for(let m=0;m<8;m++){flip(m); format(m); const s=score(); if(s<bs){bs=s; best=m;} flip(m);}
+  flip(best); format(best); return M;}
+function qrSvg(text,px){const M=qrMatrix(text); if(!M)return''; const n=M.length, q=4, w=n+q*2; let d=''; for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+=`M${x+q} ${y+q}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${w}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="${w}" height="${w}" fill="#fff"/><path d="${d}" fill="#17304d"/></svg>`;}
+/* ---------- for new players and for growth: the online status line, invites, the room link and its QR code, sharing a result ----------
+   THINGS TO SWAP BEFORE LAUNCH are here, plus GA_ID in the page head.
+     site     the address people are sent to when a result is shared
+     tiktok   placeholder: put the real TikTok page here
+     discord  placeholder: put the real Discord invite here */
+const GROW={site:'https://letsrumbleparty.com/',tiktok:'https://www.tiktok.com/@YOUR_TIKTOK',discord:'https://discord.gg/YOUR_INVITE'};
+
+/* the line on the home screen that says whether online play can be used. It never stays on "checking": after five seconds it says unavailable,
+   and turns green later if the room server answers after all */
+const NETTXT={wait:'Checking online play…',ready:'Online play ready',off:'Online play unavailable - try solo vs computers',no3d:'This device could not start 3D graphics, so the game cannot run here.'};
+function netState(s){const el=$('#netNote'); if(!el)return; el.dataset.s=s; $('#menu').dataset.net=s; el.querySelector('span').textContent=NETTXT[s]||''; $('#netSolo').hidden=s!=='off';}
+function netWatch(){netState('wait'); setTimeout(()=>{if(!net.room&&$('#netNote').dataset.s==='wait')netState('off');},5000);}
+
+/* the room link: this page's own address with the code on the end. Opening it fills the code in on the Join screen */
+const pageBase=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):GROW.site;
+const roomLink=code=>pageBase()+'?room='+code;
+function roomFromUrl(){const m=/[?&](?:room|code)=([A-Za-z]{4})(?=&|#|$)/.exec(location.search||''); return m?m[1].toUpperCase():'';}
+let joinVia='code';
+function openInvite(){const code=roomFromUrl(); if(!code||PRAC_ONLY)return;
+  /* the code comes off the address so a reload does not ask again; anything else on it (utm_source and the rest) stays exactly where it was */
+  try{const u=new URL(location.href); u.searchParams.delete('room'); u.searchParams.delete('code'); history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  /* straight to the Join screen: the three lines of how to play stand in for the home screen this visitor never saw */
+  joinVia='link'; $('#joinErr').textContent=''; $('#codeIn').value=code; $('#joinLede').textContent=`You are invited to game ${code}. Tap Join to play.`; $('#joinHow').hidden=false; show('join');}
+function joinPlain(){joinVia='code'; $('#joinLede').textContent='Type the 4-letter code shown on the host\'s screen.'; $('#joinHow').hidden=true;}
+
+/* the phone's share sheet where there is one, the clipboard where there is not */
+async function copyText(t){try{await navigator.clipboard.writeText(t); return true;}catch(e){}
+  try{const a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.cssText='position:fixed;left:-99px;top:0;opacity:0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok;}catch(e){return false;}}
+async function shareOut(data,copied){
+  if(navigator.share){try{await navigator.share(data); return'share';}catch(e){if(e&&e.name==='AbortError')return'cancel';}}
+  const ok=await copyText((data.text?data.text+' ':'')+(data.url||'')); toast(ok?copied:'Could not copy. The link is '+(data.url||'')); return ok?'copy':'fail';}
+function inviteFriends(){const code=V&&V.code; if(!code)return; track('invite_clicked',{method:navigator.share?'share':'copy'});
+  shareOut({title:'Rumble Party',text:`Join my Rumble Party game! The code is ${code}.`,url:roomLink(code)},'Invite copied. Paste it to your friends.');}
+/* "I won Rumble Party with 7 pearls! Play free: <link>" */
+function resultText(){const r=V&&V.res, k=myK(); if(!r||k<0)return'We just played Rumble Party! Play free:';
+  const pe=V.p[k].pe, pos=r.rank.indexOf(k), n=`${pe} pearl${pe===1?'':'s'}`;
+  return(pos===0&&!r.tie?`I won Rumble Party with ${n}!`:r.tie&&pos<2?`I tied for first in Rumble Party with ${n}!`:`I came ${['1st','2nd','3rd','4th','5th','6th'][pos]||'last'} in Rumble Party with ${n}!`)+' Play free:';}
+function shareResult(){track('share_clicked',{method:navigator.share?'share':'copy'}); shareOut({title:'Rumble Party',text:resultText(),url:GROW.site},'Result copied. Paste it anywhere.');}
+
+/* the lobby: the QR code for the room link, and an offer of computer players to a host nobody has joined after a minute */
+const LOBX={qr:'',alone:0,key:'',wait:60000};
+function lobbyExtras(){const on=!!(V&&V.phase==='lobby'&&V.code), box=$('#fillBox');
+  if(!on){LOBX.qr=''; LOBX.alone=0; box.hidden=true; $('#qrBig').hidden=true; return;}
+  if(LOBX.qr!==V.code){LOBX.qr=V.code; $('#roomQr').innerHTML=qrSvg(roomLink(V.code),128);}
+  const now=performance.now(), humans=V.seats.filter(s=>s).length, free=V.seats.length-humans, key=V.code+':'+V.gid;
+  if(key!==LOBX.key){LOBX.key=key; LOBX.alone=0;}   /* a new room, or back in the lobby after a game: the minute starts again. Time spent away in the share sheet still counts */
+  if(!net.host||humans>1){LOBX.alone=0; box.hidden=true; return;}
+  if(!LOBX.alone)LOBX.alone=now; box.hidden=now-LOBX.alone<LOBX.wait||V.ncpu>=free;}
+function qrOpen(){const code=V&&V.code; if(!code)return; $('#qrBigPic').innerHTML=qrSvg(roomLink(code),300); $('#qrBigCode').textContent=code; $('#qrBig').hidden=false;}
+function fillSeats(){if(net.host&&S&&S.phase==='lobby')S.ncpu=S.seats.filter(s=>!s).length;}
+
+/* what a game was, for the counts in Analytics. No names and no room codes are sent */
+const gameFacts=()=>({mode:S.code?'online':'solo',players:S.p.filter(p=>!p.cpu).length,computers:S.p.filter(p=>p.cpu).length,board:S.map,rounds:S.rounds});
 /* </TOY3D> */
 function buildWorld(id){
   const m=MAPS[id]||MAPS.island; curMap=id; MAPX=m;
@@ -3381,7 +3553,7 @@ function toast(t){const d=document.createElement('div'); d.className='toast'; d.
 /* ---------- the renderer: draws whatever V says, animating the differences ---------- */
 const OFFS=[[-.42,-.3],[.42,-.3],[-.42,.36],[.42,.36],[0,-.62],[0,.66]];
 let shownGid=0, shownScreen='menu', hudKey='', askShown='', sh={hit:0,sp:0,cheer:0}, lobbyKey='', resKey='';
-function show(id){shownScreen=id; for(const s of ['menu','join','lobby','guide','game','results','practice'])$('#'+s).hidden=s!==id; if(id!=='game'){mapView=false; $('#mapBtn').textContent='Map'; hideInfo(); $('#settings').hidden=true; $('#chance').hidden=true; introStop();}}
+function show(id){shownScreen=id; if(id!=='lobby')$('#qrBig').hidden=true; for(const s of ['menu','join','lobby','guide','game','results','practice'])$('#'+s).hidden=s!==id; if(id!=='game'){mapView=false; $('#mapBtn').textContent='Map'; hideInfo(); $('#settings').hidden=true; $('#chance').hidden=true; introStop();}}
 function showChance(u){const el=$('#chance'), raw=u.chG||'?', it=raw.indexOf('item:')===0?ITEMS[raw.slice(5)]:null, gl=it?'★':raw; el.hidden=false; el.className='spin'; $('#chText').textContent=u.chT; $('#chHead').textContent=u.chH||'Chance';
   $('#chDisc').style.background=u.chC||''; $('#chG').textContent=gl; $('#chG').style.fontSize=gl.length>1?'3.6rem':''; $('#chG').style.color=u.chC&&u.chC!=='#ffc531'?'#fff':''; setTimeout(()=>{el.className=''; if(it){$('#chG').innerHTML=it.svg; $('#chDisc').style.background='#fff';} else{const k=Object.keys(SP).find(k=>SP[k][0]===u.chH); if(k){$('#chG').innerHTML=`<img class="ic" src="assets/spaces/${k}.webp" alt="">`; $('#chDisc').style.background='#fff';}}},1700/SPEED); const id=u.ch; setTimeout(()=>{if(V&&V.ui.ch===id)el.hidden=true;},((u.chD||3300)-200)/SPEED);
   chanceSkip=()=>{if(el.hidden||el.className==='spin'||!V||myK()<0||V.ui.ch!==id)return false; el.hidden=true; if(net.host)cardSkip=id; else if(net.nr)net.nr.presence({skip:id}).catch(()=>{}); return true;};}   // any player can close a card once it has been revealed: tap anywhere, press a key or a controller button
@@ -3408,7 +3580,7 @@ function setupBoard(){
 function sync(dt){
   if(!V)return;
   const want=V.phase==='lobby'?'lobby':V.phase==='results'?'results':'game';
-  if(V.phase==='lobby'){if(shownScreen!=='lobby')show('lobby'); if(curMap!==V.map)buildWorld(V.map); if(pawns.length){pawns.forEach(g=>{g.sc.remove(g); chars.delete(g); freeScene(g);}); pawns=[]; shownGid=0;} drawLobby(); $('#mini').hidden=true; return;}
+  if(V.phase==='lobby'){if(shownScreen!=='lobby')show('lobby'); if(curMap!==V.map)buildWorld(V.map); if(pawns.length){pawns.forEach(g=>{g.sc.remove(g); chars.delete(g); freeScene(g);}); pawns=[]; shownGid=0;} drawLobby(); lobbyExtras(); $('#mini').hidden=true; return;}
   if(shownGid!==V.gid||pawns.length!==V.p.length)setupBoard();
   if(shownScreen!==want)show(want);
   $('#game').hidden=V.phase!=='board'||introT>.9;
@@ -3982,8 +4154,9 @@ async function gameLoop(){
   S.ui.who=-1; S.ui.sp++; S.ui.spT='Award ceremony'; say('The fair is over. Time for the awards!'); await sleep(2200);
   S.mini={mid:++S.mid,g:-1,phase:'fin',fin:{bonus,rank:r.map(p=>p.k),tie}}; S.phase='mini';
   {const g=gen; await new Promise(r=>setTimeout(r,(CER.IN+CER.AW*bonus.length+CER.END)*1000/MSPEED+500)); if(g!==gen)return;} S.mini=null;   /* real time, so every phone sees the whole show */
-  S.res={tie,bonus,rank:r.map(p=>p.k)}; S.phase='results';
-  await ask(0,'Back to the lobby'); S.res=null; S.phase='lobby'; lobbyKey='';
+  S.res={tie,bonus,rank:r.map(p=>p.k)}; S.phase='results'; track('game_finished',gameFacts());
+  const again=await ask(0,'Play again','Back to the lobby'); S.res=null; S.phase='lobby'; lobbyKey='';
+  if(again===0)startGame();   /* the same room, players, board and settings, straight into a new game */
 }
 /* the eight award rules. Three are drawn at random when a game starts and decide the bonus pearls at the end */
 const CRIT=[['mg','Mini game champ','most tickets won in mini games'],['mw','Podium regular','most mini games won'],['st','Globetrotter','most spaces travelled'],['sp','Big spender','most tickets spent at the item shop'],
@@ -4038,11 +4211,11 @@ function startGame(prac=-1){
   {const c=CRIT.map((q,i)=>i); for(let i=c.length-1;i>0;i--){const j=rand(0,i); [c[i],c[j]]=[c[j],c[i]];} S.crit=c.slice(0,3);}   /* three of the eight award rules are drawn in secret at the start */
   Object.assign(S,{kites:0,shelf:null,tn:0,gid:rand(1,1e9),round:1,turn:0,pearlAt:far[rand(0,far.length-1)],deck:[],mid:0,res:null,mini:null,phase:'board',traps:{},burn:null,tide:0,price:MAPS[S.map].cycle?MAPS[S.map].cycle[0]:null,pi:0,rush:null,pot:MAPS[S.map].sp.includes('J')?5:null,harv:MAPS[S.map].sp.includes('V')?4:null,
     ui:{who:0,msg:'',dice:-1,hit:0,hitK:0,roll:'',num:-1,ask:null,sp:0,spT:'',follow:0,cheer:0,cheerK:0,fork:0,ch:0,chT:'',chH:'',chC:'',chG:'',fx:{n:0,t:''},cam:null,wh:null}});
-  if(prac<0)gameLoop(); else{S.prac=1; S.ui.who=-1; practiceRun(prac);}
+  if(prac<0){track('game_started',gameFacts()); gameLoop();} else{S.prac=1; S.ui.who=-1; practiceRun(prac);}
 }
 /* practice: one chosen mini game against computer players, then back to the list */
 /* BUILD goes up by one with every published update, so you can tell which version a phone is running */
-const PRAC_ONLY=true, BUILD=85; let pracN=3; const pracDone=new Set();
+const PRAC_ONLY=true, BUILD=86; let pracN=3; const pracDone=new Set();
 async function practiceRun(gi){const g=GAMES[gi];
   miniRes={}; net.av={}; net.buf={}; S.mini={mid:++S.mid,g:gi,opts:[],tally:[],left:0,seed:rand(1,1e9),phase:'intro',rows:null,prac:1}; S.phase='mini';
   await readyUp(S.p.map(p=>p.k)); S.mini.phase='play';
@@ -6118,17 +6291,20 @@ document.querySelectorAll('.ver').forEach(e=>{e.textContent='Build '+BUILD;});
 if(PRAC_ONLY)openPractice();
 $('#hostBtn').onclick=async()=>{
   audioOn(); await runGuide(); const code=[0,0,0,0].map(()=>CODE_CH[rand(0,CODE_CH.length-1)]).join('');
-  try{await openRoom(code); newLobby(code);}catch(e){show('menu'); toast('Could not open an online game. Try again.');}
+  try{await openRoom(code); newLobby(code); track('room_created');}catch(e){show('menu'); toast('Could not open an online game. Try again.');}
 };
-$('#joinBtn').onclick=async()=>{audioOn(); await runGuide(); $('#joinErr').textContent=''; $('#codeIn').value=''; show('join'); $('#codeIn').focus();};
+$('#joinBtn').onclick=async()=>{audioOn(); await runGuide(); joinPlain(); $('#joinErr').textContent=''; $('#codeIn').value=''; show('join'); $('#codeIn').focus();};
 $('#joinBack').onclick=()=>show('menu');
 $('#joinGo').onclick=async()=>{
-  const code=$('#codeIn').value.trim().toUpperCase(); if(!/^[A-Z]{4}$/.test(code)){$('#joinErr').textContent='Codes are 4 letters.'; return;}
+  audioOn(); const code=$('#codeIn').value.trim().toUpperCase(); if(!/^[A-Z]{4}$/.test(code)){$('#joinErr').textContent='Codes are 4 letters.'; return;}
   $('#joinErr').textContent='Looking for the game…'; $('#joinGo').disabled=true; const g=gen;
+  for(const t0=Date.now();!net.room&&Date.now()-t0<7000;)await new Promise(r=>setTimeout(r,150));   /* someone who came by a link can tap Join before the room server has answered */
+  if(!net.room){$('#joinGo').disabled=false; if(g===gen)$('#joinErr').textContent='Online play is not available right now. Check your connection and try again.'; return;}
   try{await openRoom(code); const t0=Date.now(); while(!V&&Date.now()-t0<6000)await new Promise(r=>setTimeout(r,150));}catch(e){}
   $('#joinGo').disabled=false; if(g!==gen)return;
   if(!V){leave(); show('join'); $('#joinErr').textContent='No game found with that code.'; return;}
-  if(V.phase!=='lobby'&&myK()<0){leave(); show('join'); $('#joinErr').textContent='That game has already started.';}
+  if(V.phase!=='lobby'&&myK()<0){leave(); show('join'); $('#joinErr').textContent='That game has already started.'; return;}
+  track('player_joined',{method:joinVia});
 };
 $('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#joinGo').click();});
 $('#cpuSeg').addEventListener('click',e=>{const b=e.target.closest('button'); if(b&&net.host&&S)S.ncpu=+b.dataset.c;});
@@ -6136,6 +6312,8 @@ $('#mapSeg').addEventListener('click',e=>{const b=e.target.closest('button'); if
 $('#rounds').addEventListener('click',e=>{const b=e.target.closest('button'); if(b&&net.host&&S)S.rounds=+b.dataset.r;});
 $('#startBtn').onclick=()=>{if(net.host&&S&&S.phase==='lobby')startGame();};
 $('#lobbyLeave').onclick=leave;
+$('#netSolo').onclick=()=>$('#soloBtn').click(); $('#inviteBtn').onclick=inviteFriends; $('#fillBtn').onclick=fillSeats; $('#shareBtn').onclick=shareResult;
+$('#roomQr').onclick=qrOpen; $('#qrBig').onclick=()=>{$('#qrBig').hidden=true;}; $('#tiktokLink').href=GROW.tiktok; $('#discordLink').href=GROW.discord;
 $('#mapBtn').onclick=()=>{mapView=!mapView; $('#mapBtn').textContent=mapView?'Board':'Map'; hideInfo();};
 const setOpen=o=>{$('#settings').hidden=!o; $('#setMain').hidden=false; $('#setLeave').hidden=true;};
 $('#menuBtn').onclick=()=>setOpen(true);
@@ -6190,16 +6368,18 @@ $('#quitBtn').onclick=()=>{
 
 /* ---------- boot ---------- */
 (async()=>{
+  netWatch();   /* the status line never waits on the checks below for longer than five seconds */
+  openInvite();   /* an invite link opens the Join screen with its code filled in, before anything slow */
   try{await Promise.race([Promise.all([document.fonts.load('20px "Press Start 2P"'),document.fonts.load('800 20px "Rubik"')]),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
   try{init3D();}
-  catch(e){$('#netNote').textContent='This device could not start 3D graphics, so the game cannot run here.'; $('#soloBtn').disabled=true; return;}
+  catch(e){netState('no3d'); $('#soloBtn').disabled=true; show('menu'); return;}
   let room=null; try{room=window.claude&&window.claude.use?await window.claude.use('room'):null;}catch(e){}
   if(!room){const u=wsUrl(); if(u)try{(await wsOpen(u,4000)).close(); room=wsRoom(u);}catch(e){}}   // no artifact room service: use the room server, if this page has one
   net.room=room;
-  const netOn=()=>{$('#hostBtn').disabled=false; $('#joinBtn').disabled=false; $('#netNote').textContent='Online play: one person hosts and shares the 4-letter code. Everyone opens this same page.';};
+  const netOn=()=>{$('#hostBtn').disabled=false; $('#joinBtn').disabled=false; netState('ready');};
   if(!room){const u=wsUrl(); if(u)(async()=>{for(let i=0;i<6&&!net.room;i++){await sleep(1500+i*1000); try{(await wsOpen(u,8000)).close(); net.room=wsRoom(u); netOn();}catch(e){}}})();}   /* a slow start must not cost a phone its online play: keep trying for a while */
   if(room){netOn();}
-  else $('#netNote').textContent='Online play is not available in this view. You can still play solo.';
+  else if(!wsUrl())netState('off');   /* nothing to ask: say so at once. Otherwise the five-second timer says so, and a later answer turns it green */
 })();
 </script>
 
