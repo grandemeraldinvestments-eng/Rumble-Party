@@ -884,6 +884,20 @@ Checked
 - Two phones: host a room, join by link and by typing, play a one-round game to the end, share, Play again. Every event checked in the queue Analytics reads.
 - Not checked on a real phone: the share sheet itself (the test stands in for it), and Analytics receiving events, which needs the real ID.
 
+## Build 87
+
+The Start button is always on screen in the lobby.
+
+- Before: in the host lobby Start and Leave sat below the bottom of the card on most phones. Measured on Build 86, Start was off screen at 10 of 12 screen sizes, including 390 x 844 upright and 844 x 390 on its side, so a host had to find out that the card scrolls.
+- Now Start and Leave stay at the bottom of the card, and the map, computer players and rounds scroll above them. The line that says why Start is grey ("You need at least 2 players"), and a guest's "Waiting for the host to start", sit with the buttons.
+- With a controller, Start can now be reached with the d-pad straight away; the focus box only visits buttons that are on screen.
+- The same change is in minigames.html. No game rules, online code or art changed.
+
+Checked in a headless browser with no graphics chip, not on a real phone
+- Start and Leave fully visible and tappable at twelve sizes from 320 x 568 to 1280 x 720, before and after scrolling; the last seat and the rounds can still be reached.
+- Six phones in one room, with a seventh told the game is full; a guest's lobby; a host alone with no computers.
+- Two phones and solo, each to the end of a short game; a simulated controller from the menu to the first roll.
+
 ## Mini games
 
 **Shared deck (everyone on one deck at once)**
