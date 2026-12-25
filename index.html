@@ -133,6 +133,10 @@ h1,h2{font-family:var(--display); font-weight:400; margin:0; text-wrap:balance; 
 .err{color:#c22525; font-weight:700; min-height:1.2em}
 .row2{display:flex; gap:10px}
 .row2 .btn{flex:1; min-width:0}
+/* the lobby: Start and Leave stay at the bottom of the card while the choices above them scroll */
+#lobbyIn{display:flex; flex-direction:column; gap:14px}
+#lobbyFoot{position:sticky; bottom:-18px; z-index:2; display:flex; flex-direction:column; gap:8px; margin:0 -18px -18px; padding:10px 18px 16px; background:var(--card); border-top:2px solid rgba(23,48,77,.15)}
+#lobbyNote:empty{display:none}
 .bonus{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px; color:var(--dim); text-align:left}
 .bonus b{color:var(--ink)}
 .steps{color:var(--dim); font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase}
@@ -422,10 +426,10 @@ h1,h2{font-family:var(--display); font-weight:400; margin:0; text-wrap:balance; 
   #practice .card{max-width:min(100%,860px)}
   .pgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:6px} .pgrid button{min-height:36px; font-size:.8rem; padding:.35em .3em}
   #practice .lede{display:none} #practice .card{gap:6px} #practice h1{font-size:1.1rem} #practice .seg button{min-height:34px; padding:.15em 0}
-  #lobby .card{display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; align-content:start}
-  #lobby .card>*{grid-column:1}
+  #lobbyIn{display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; align-content:start}
+  #lobbyIn>*{grid-column:1}
   #lobby #hostCtl{grid-column:2; grid-row:1 / span 5; gap:6px}
-  #lobby .row2,#lobby #lobbyNote{grid-column:1 / -1}
+  #lobbyFoot{bottom:-12px; margin:0 -14px -12px; padding:8px 14px 12px; gap:4px}
   #menuLede{display:none} #menu .how3{flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 16px; font-size:.86rem} #menu .how3 li{gap:5px} #menu .how3 li::before{width:19px; height:19px; font-size:.76rem}
   #netNote{font-size:.9rem; gap:4px 6px} #netSolo{min-height:34px; font-size:.92rem} .foot{gap:2px}
   #roomQr{width:104px; height:104px} #lobby #codeBox .lede{font-size:.86rem} #lobby #fillBox{padding:6px 8px}
@@ -647,6 +651,7 @@ img.gi{display:block; width:44px; height:44px; object-fit:contain; flex:none}
 </section>
 <section class="screen center" id="lobby" hidden>
   <div class="card">
+    <div id="lobbyIn">
     <div class="stack" id="codeBox">
       <div class="codeRow"><div class="stack"><div class="label">Game code</div><div class="code" id="codeTxt"></div><button class="btn" id="inviteBtn">Invite friends</button></div>
         <button id="roomQr" aria-label="QR code of the room link. Tap to make it bigger"></button></div>
@@ -666,8 +671,9 @@ img.gi{display:block; width:44px; height:44px; object-fit:contain; flex:none}
         <button id="r15" data-r="15" aria-pressed="false">15 long</button>
       </div>
     </div>
-    <p class="lede" id="lobbyNote"></p>
-    <div class="row2"><button class="btn alt" id="lobbyLeave">Leave</button><button class="btn" id="startBtn">Start</button></div>
+    </div>
+    <div id="lobbyFoot"><p class="lede" id="lobbyNote"></p>
+    <div class="row2"><button class="btn alt" id="lobbyLeave">Leave</button><button class="btn" id="startBtn">Start</button></div></div>
   </div>
 </section>
 
@@ -4215,7 +4221,7 @@ function startGame(prac=-1){
 }
 /* practice: one chosen mini game against computer players, then back to the list */
 /* BUILD goes up by one with every published update, so you can tell which version a phone is running */
-const PRAC_ONLY=false, BUILD=86; let pracN=3; const pracDone=new Set();
+const PRAC_ONLY=false, BUILD=87; let pracN=3; const pracDone=new Set();
 async function practiceRun(gi){const g=GAMES[gi];
   miniRes={}; net.av={}; net.buf={}; S.mini={mid:++S.mid,g:gi,opts:[],tally:[],left:0,seed:rand(1,1e9),phase:'intro',rows:null,prac:1}; S.phase='mini';
   await readyUp(S.p.map(p=>p.k)); S.mini.phase='play';
