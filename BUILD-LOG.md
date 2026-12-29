@@ -908,6 +908,28 @@ Share feedback, and real links at the end of a game.
 - The TikTok link goes to @afgamedev3. The Discord link is hidden until there is a real invite.
 - The service worker never keeps an answer from the feedback service.
 
+## Build 89
+
+Dropped players can come back.
+
+- Each phone keeps a private seat ticket. If its connection drops, a computer plays for it. When the same phone returns it gets the same seat, tickets, pearls and items back.
+- It reconnects by itself, also after a page refresh. If the page was closed, the home screen shows "Rejoin game ABCD" for up to an hour (ten minutes for a host). Someone who left on purpose can return with the code.
+- A phone that returns during a mini game carries on if it was away for under about four seconds. After longer, or after a refresh, it plays again from the next turn. In own-screen games it gets a computer's score; in shared-deck games its character leaves the deck and keeps the score it had.
+- If the host's phone drops, the game stops and everybody sees a 30-second countdown. If the host does not return, the guests are told and go back to the home screen. A host who refreshes picks the game up from the start of the current turn, or a new mini game. A host who leaves on purpose ends the game at once.
+- A new phone still cannot join a game that has started.
+- A connection that has gone silent is noticed after six seconds and replaced.
+- server.js is unchanged. The same change is in minigames.html.
+
+Known limits
+- When a phone goes silent without closing its connection, the others can wait up to about 30 seconds before the computer takes over, unless the phone returns first. This is the server's own check, as before.
+- Seat tickets are visible to the other phones in the room, so this protects against mix-ups, not against a friend with developer tools.
+- A host who refreshes on their turn can roll again.
+
+Checked in a headless browser with no graphics chip, not on real phones
+- On the board, in a shared-deck game and in an own-screen game: a guest drops, goes silent, refreshes, leaves and comes back with the code, or closes the page.
+- The host drops for eight to ten seconds, refreshes in the lobby, on the board and in a mini game, does not come back, or leaves on purpose; the server restarts.
+- Two phones and solo to the end screen, with the same final scores on both phones; six phones with two dropping at once; a seventh told the game is full; a new phone refused after the start; all 47 mini games open on both pages.
+
 ## Mini games
 
 **Shared deck (everyone on one deck at once)**

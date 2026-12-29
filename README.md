@@ -46,7 +46,7 @@ then visit http://localhost:8080. Any host that runs Node works (Railway, Render
 
 A copy of the page served without that server, such as GitHub Pages, plays solo only unless `RUMBLE_SERVER` near the top of the online code in `index.html` is set to a room server's address (for example `wss://your-app.up.railway.app/ws`).
 
-How it works: the host's phone runs the rules and posts the game state to the room; the other phones post their answers and positions. The server only passes these posts along and keeps nothing. If the host leaves, the game ends for everyone; if another player leaves, a computer player takes their seat.
+How it works: the host's phone runs the rules and posts the game state to the room; the other phones post their answers and positions. The server only passes these posts along and keeps nothing. If another player drops out, a computer takes their seat until the same phone comes back. If the host's phone drops, the game waits 30 seconds; if the host leaves on purpose, or does not come back, the game ends for everyone.
 
 ## Inviting friends
 
